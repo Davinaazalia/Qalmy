@@ -1,0 +1,48 @@
+<androidx.viewpager2.widget.ViewPager2
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/viewPager"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>
+
+<!--    &lt;!&ndash; Kontainer Logo (Akan mengambil sisa ruang dan menaruh isi di tengah) &ndash;&gt;-->
+<!--    <LinearLayout-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="0dp"-->
+<!--        android:layout_weight="1"-->
+<!--        android:gravity="center"-->
+<!--        android:orientation="vertical">-->
+
+<!--    <ImageView-->
+<!--        android:layout_width="110dp"-->
+<!--        android:layout_height="110dp"-->
+<!--        android:layout_gravity="center_horizontal"-->
+<!--        android:src="@drawable/logo" />-->
+
+<!--    <TextView-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="Qalmy"-->
+
+<!--        android:layout_gravity="center_horizontal"-->
+<!--        android:textSize="16sp"-->
+<!--        android:textColor="#2E7D32"-->
+<!--        android:layout_marginTop="8dp"/>-->
+
+<!--</LinearLayout>-->
+<!--    <ImageView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_gravity="center_horizontal"-->
+<!--        android:adjustViewBounds="true"-->
+<!--        android:scaleType="fitEnd"-->
+<!--        android:src="@drawable/masjid" />-->
+
+<!--</LinearLayout>-->
+<!--    &lt;!&ndash;    <TextView&ndash;&gt;-->
+<!--&lt;!&ndash;        android:layout_width="wrap_content&ndash;&gt;-->
+<!--&lt;!&ndash;        android:layout_height="wrap_content&ndash;&gt;-->
+<!--&lt;!&ndash;        android:clickable="true&ndash;&gt;-->
+<!--&lt;!&ndash;        android:text="Assalamualaikum Selamat Datangg di Qalmy" &ndash;&gt;-->
+<!--&lt;!&ndash;        android:layout_marginTop="16dp"/>&ndash;&gt;-->
+
+

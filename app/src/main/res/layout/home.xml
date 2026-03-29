@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="120dp">
+
+            <!-- Header (Halo & Lokasi) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="32dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_halo_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_bold"
+                        android:text="Halo!"
+                        android:textColor="#000000"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:id="@+id/tv_prayer_time"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_regular"
+                        android:text="Memuat jadwal..."
+                        android:textColor="#A6A6A6"
+                        android:textSize="14sp"
+                        android:drawableStart="@android:drawable/ic_lock_idle_alarm"
+                        android:drawablePadding="4dp"
+                        app:drawableTint="#A6A6A6" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_location_badge"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp"
+                    android:gravity="center_vertical">
+                    <ImageView
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:src="@android:drawable/ic_menu_mylocation"
+                        app:tint="#A6A6A6" />
+                    <TextView
+                        android:id="@+id/tv_home_location"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="Lokasi..."
+                        android:textColor="#A6A6A6"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Month Selector -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="51dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#F5F5F5">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp">
+
+                    <ImageView
+                        android:id="@+id/btnPrev"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:alpha="0.3"
+                        android:padding="4dp"
+                        android:src="@android:drawable/ic_media_previous" />
+
+                    <TextView
+                        android:id="@+id/tv_month_year"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/satoshi_bold"
+                        android:text="Bulan, Tahun"
+                        android:textAlignment="center"
+                        android:textColor="#000000"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:id="@+id/btnNext"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:alpha="0.3"
+                        android:padding="4dp"
+                        android:src="@android:drawable/ic_media_next" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Weekly Calendar Row -->
+            <LinearLayout
+                android:id="@+id/calendar_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="24dp"
+                android:weightSum="7"
+                android:gravity="center_vertical">
+
+                <!-- Days will be populated dynamically, but keeping placeholders for structure -->
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sen" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sel" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rab" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Kam" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Jum" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Sab" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="75dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Min" android:textColor="#A6A6A6" android:textSize="12sp" android:fontFamily="@font/satoshi_regular"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:fontFamily="@font/satoshi_bold" android:textColor="#000000" android:textSize="16sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Need Help Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:layout_marginTop="32dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_help_card">
+
+                    <ImageView
+                        android:layout_width="150dp"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:alpha="0.2"
+                        android:scaleType="fitEnd"
+                        android:src="@drawable/masjid" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="24dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/satoshi_bold"
+                            android:text="Butuh Bantuan?"
+                            android:textColor="#FFFFFF"
+                            android:textSize="22sp" />
+
+                        <TextView
+                            android:layout_width="200dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:fontFamily="@font/satoshi_regular"
+                            android:text="Tanya, tulis, dan temukan ketenangan bersama Ali"
+                            android:textColor="#E0E0E0"
+                            android:textSize="14sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:backgroundTint="#FFFFFF"
+                            android:fontFamily="@font/satoshi_bold"
+                            android:paddingHorizontal="30dp"
+                            android:text="Mulai"
+                            android:textAllCaps="false"
+                            android:textColor="#2E7D32"
+                            android:textSize="14sp"
+                            app:cornerRadius="20dp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_margin="24dp"
+                        app:cardCornerRadius="28dp"
+                        app:cardElevation="4dp">
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:padding="12dp"
+                            android:src="@android:drawable/stat_notify_chat"
+                            app:tint="#2E7D32" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Daily Routine Header -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_bold"
+                    android:text="Rutinitas Harian"
+                    android:textColor="#000000"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/satoshi_bold"
+                    android:text="Lihat Semua"
+                    android:textColor="#2E7D32" />
+            </RelativeLayout>
+
+            <!-- List Daily Routine... (tetap sama) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_dhikirs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#F0F0F0"
+                    app:strokeWidth="1.5dp"
+                    app:cardBackgroundColor="#FFFFFF">
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/iconD"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            app:cardCornerRadius="27dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#2E7D32"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:padding="14dp"
+                                android:src="@android:drawable/ic_menu_preferences"
+                                app:tint="#FFFFFF" />
+                        </com.google.android.material.card.MaterialCardView>
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/titleDContainer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/iconD"
+                            app:layout_constraintTop_toTopOf="parent">
+                            <TextView
+                                android:id="@+id/titleD"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/satoshi_bold"
+                                android:text="Dzikir"
+                                android:textColor="#000000"
+                                android:textSize="18sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                            <View
+                                android:id="@+id/strikeD"
+                                android:layout_width="0dp"
+                                android:layout_height="2dp"
+                                android:background="#000000"
+                                android:visibility="gone"
+                                app:layout_constraintBottom_toBottomOf="@id/titleD"
+                                app:layout_constraintEnd_toEndOf="@id/titleD"
+                                app:layout_constraintStart_toStartOf="@id/titleD"
+                                app:layout_constraintTop_toTopOf="@id/titleD" />
+                            <TextView
+                                android:id="@+id/subD"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/satoshi_regular"
+                                android:text="Istighfar"
+                                android:textColor="#A6A6A6"
+                                android:textSize="14sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/titleD" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                        <View
+                            android:id="@+id/dividerD"
+                            android:layout_width="1dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="#F0F0F0"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/statusD"
+                            app:layout_constraintTop_toTopOf="parent" />
+                        <View
+                            android:id="@+id/statusD"
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@android:drawable/presence_online"
+                            android:backgroundTint="#D9D9D9"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_habits"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#F0F0F0"
+                    app:strokeWidth="1.5dp"
+                    app:cardBackgroundColor="#FFFFFF">
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp">
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/iconH"
+                            android:layout_width="54dp"
+                            android:layout_height="54dp"
+                            app:cardCornerRadius="27dp"
+                            app:cardElevation="0dp"
+                            app:cardBackgroundColor="#2E7D32"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent">
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:padding="14dp"
+                                android:src="@android:drawable/ic_menu_agenda"
+                                app:tint="#FFFFFF" />
+                        </com.google.android.material.card.MaterialCardView>
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:id="@+id/titleHContainer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toEndOf="@id/iconH"
+                            app:layout_constraintTop_toTopOf="parent">
+                            <TextView
+                                android:id="@+id/titleH"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/satoshi_bold"
+                                android:text="Kebiasaan"
+                                android:textColor="#000000"
+                                android:textSize="18sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+                            <View
+                                android:id="@+id/strikeH"
+                                android:layout_width="0dp"
+                                android:layout_height="2dp"
+                                android:background="#000000"
+                                android:visibility="gone"
+                                app:layout_constraintBottom_toBottomOf="@id/titleH"
+                                app:layout_constraintEnd_toEndOf="@id/titleH"
+                                app:layout_constraintStart_toStartOf="@id/titleH"
+                                app:layout_constraintTop_toTopOf="@id/titleH" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/satoshi_regular"
+                                android:text="Membaca Al-Qur'an"
+                                android:textColor="#A6A6A6"
+                                android:textSize="14sp"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/titleH" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                        <View
+                            android:id="@+id/dividerH"
+                            android:layout_width="1dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="20dp"
+                            android:background="#F0F0F0"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/statusH"
+                            app:layout_constraintTop_toTopOf="parent" />
+                        <View
+                            android:id="@+id/statusH"
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@android:drawable/presence_online"
+                            android:backgroundTint="#D9D9D9"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- EXPANDABLE FAB MENU -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_habit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:backgroundTint="#FDF4E7"
+        app:fabSize="mini"
+        app:srcCompat="@android:drawable/ic_menu_agenda"
+        app:tint="#000000"
+        app:layout_constraintBottom_toTopOf="@id/fab_add"
+        app:layout_constraintEnd_toEndOf="@id/fab_add"
+        android:layout_marginBottom="24dp" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_dhikirs"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:backgroundTint="#FDF4E7"
+        app:fabSize="mini"
+        app:srcCompat="@android:drawable/ic_menu_preferences"
+        app:tint="#000000"
+        app:layout_constraintBottom_toBottomOf="@id/fab_add"
+        app:layout_constraintEnd_toStartOf="@id/fab_add"
+        android:layout_marginEnd="24dp" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        app:backgroundTint="#2E7D32"
+        app:srcCompat="@android:drawable/ic_input_add"
+        app:tint="#FFFFFF"
+        app:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
