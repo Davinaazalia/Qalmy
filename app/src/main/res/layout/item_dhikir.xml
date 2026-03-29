@@ -20,6 +20,6 @@
         android:fontFamily="@font/satoshi_bold"
         tools:text="Kalima Tawheed"
         android:textColor="#1A1A1A"
-        android:textSize="14sp" />
+        android:textSize="18sp" />
 
 </com.google.android.material.card.MaterialCardView>

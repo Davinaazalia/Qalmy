@@ -3,7 +3,10 @@ package com.example.qalmy
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
+import retrofit2.http.POST
 import retrofit2.http.Path
 import java.util.concurrent.TimeUnit
 
@@ -19,6 +22,23 @@ interface MyQuranApi {
         @Path("day") day: Int
     ): PrayerResponse
 }
+
+interface GroqApi {
+    @POST("openai/v1/chat/completions")
+    suspend fun generateResponse(
+        @Header("Authorization") authHeader: String,
+        @Body request: GroqRequest
+    ): GroqResponse
+}
+
+data class GroqRequest(
+    val model: String = "llama-3.3-70b-versatile",
+    val messages: List<GroqMessage>
+)
+data class GroqMessage(val role: String, val content: String)
+
+data class GroqResponse(val choices: List<GroqChoice>)
+data class GroqChoice(val message: GroqMessage)
 
 data class CityResponse(val status: Boolean, val data: List<City>)
 data class City(val id: String, val lokasi: String)
@@ -36,6 +56,7 @@ data class Jadwal(
 
 object RetrofitClient {
     private const val BASE_URL = "https://api.myquran.com/"
+    private const val GROQ_URL = "https://api.groq.com/"
 
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(30, TimeUnit.SECONDS)
@@ -50,5 +71,14 @@ object RetrofitClient {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(MyQuranApi::class.java)
+    }
+
+    val groqInstance: GroqApi by lazy {
+        Retrofit.Builder()
+            .baseUrl(GROQ_URL)
+            .client(okHttpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+            .create(GroqApi::class.java)
     }
 }

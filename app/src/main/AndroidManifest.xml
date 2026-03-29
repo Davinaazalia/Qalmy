@@ -30,6 +30,15 @@
         <activity
             android:name=".CountActivity"
             android:exported="false" />
+        <activity
+            android:name=".HabitActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AllRoutineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AliActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

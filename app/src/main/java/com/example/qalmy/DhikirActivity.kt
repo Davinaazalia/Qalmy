@@ -1,16 +1,27 @@
 package com.example.qalmy
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.widget.EditText
 import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class DhikirActivity : AppCompatActivity() {
+
+    private val countLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            setResult(Activity.RESULT_OK, result.data)
+            finish()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,36 +32,35 @@ class DhikirActivity : AppCompatActivity() {
         }
 
         val dhikirList = listOf(
-            Dhikir("Kalima Tawheed", "لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَسُولُ اللهِ", "La ilaha illallahu Muhammadur Rasulullah", "There is no God but Allah, Muhammad is the messenger of Allah"),
-            Dhikir("Istighfar", "أَسْتَغْفِرُ اللّٰهَ", "Astaghfirullah", "I seek forgiveness from Allah"),
-            Dhikir("Salawat", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammadin", "O Allah, send prayers upon Muhammad and upon the family of Muhammad"),
-            Dhikir("La hawla wa la quwata illa billah", "لَا حَوْلَ وَلَا قُوَّةَ إِلَّA بِاللّٰهِ", "La hawla wa la quwwata illa billah", "There is no power nor strength except by Allah"),
-            Dhikir("Dua on Laylatul Qadr", "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي", "Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni", "O Allah, You are forgiving and You love forgiveness, so forgive me"),
-            Dhikir("Hasbunallah wa ni'mal wakeel", "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ", "Hasbunallahu wa ni'mal wakeel", "Sufficient for us is Allah, and [He is] the best Disposer of affairs"),
-            Dhikir("La ilaha illahu wahdahu la sharikalah", "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "La ilaha illallahu wahdahu la sharika lahu", "There is no god but Allah, alone, without partner"),
-            Dhikir("Rabbana ateena", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan waqina 'adhaban-nar", "Our Lord, give us in this world [that which is] good and in the Hereafter [that which is] good and protect us from the punishment of the Fire"),
-            Dhikir("Allahumma a'inni 'ala dhikrika", "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatika", "O Allah, help me in remembering You, in giving thanks to You, and in worshipping You in the best manner"),
-            Dhikir("Subhaanallah", "سُبْحَانَ اللّٰهِ", "Subhanallah", "Glory be to Allah"),
-            Dhikir("Alhamdulillah", "الْحَمْدُ لِلّٰهِ", "Alhamdulillah", "Praise be to Allah"),
-            Dhikir("Allahu Akbar", "اللّٰهُ أَكْبَرُ", "Allahu Akbar", "Allah is the Greatest"),
-            Dhikir("Bismillahil ladhi", "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim", "In the Name of Allah with Whose Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing"),
-            Dhikir("A'udhu bi kalimatillaahi at-taammaati min sharri ma khalaq.", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "A'udhu bi kalimatillahit-tammati min sharri ma khalaq", "I seek refuge in the perfect words of Allah from the evil of what He has created"),
-            Dhikir("La ilaaha illa antal Malikul Haqqul Mubin", "لَا إِلٰهَ إِلَّا اللّٰهُ الْمَلِكُ الْحَقُّ الْمُبِينُ", "La ilaha illallahul-Malikul-Haqqul-Mubin", "There is no god but Allah, the King, the Plain Truth"),
-            Dhikir("Rabbana zidna ilma", "رَبِّ زِدْنِي عِلْمًا", "Rabbi zidni 'ilma", "My Lord, increase me in knowledge"),
-            Dhikir("Inna ma'al usri yusra", "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "Fa inna ma'al 'usri yusra", "For indeed, with hardship [will be] ease"),
-            Dhikir("Amanna wa saddaqna", "آمَنَّا وَصَدَّقْنَا", "Amanna wa saddaqna", "We believe and we confirm")
+            Dhikir("Kalimat Tauhid", "لَا إِلٰهَ إِلَّا اللهُ مُحَمَّدٌ رَسُولُ اللهِ", "La ilaha illallahu Muhammadur Rasulullah", "Tiada Tuhan selain Allah, Muhammad adalah utusan Allah"),
+            Dhikir("Istighfar", "أَسْتَغْفِرُ اللّٰهَ", "Astaghfirullah", "Aku memohon ampun kepada Allah"),
+            Dhikir("Shalawat", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", "Allahumma salli 'ala Muhammadin wa 'ala ali Muhammadin", "Ya Allah, limpahkanlah rahmat kepada Nabi Muhammad dan keluarga Nabi Muhammad"),
+            Dhikir("Hauqalah", "لَا حَوْلَ وَلَا قُوَّةَ إِلَّA بِاللّٰهِ", "La hawla wa la quwwata illa billah", "Tiada daya dan upaya kecuali dengan kekuatan Allah"),
+            Dhikir("Doa Lailatul Qadar", "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُw الْعَفْوَ فَاعْفُ عَنِّي", "Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni", "Ya Allah, Engkau Maha Pengampun dan menyukai ampunan, maka ampunilah aku"),
+            Dhikir("Hasbunallah", "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ", "Hasbunallahu wa ni'mal wakeel", "Cukuplah Allah bagi kami dan Dia adalah sebaik-baik pelindung"),
+            Dhikir("Tahlil Lengkap", "لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ", "La ilaha illallahu wahdahu la sharika lahu", "Tiada Tuhan selain Allah, Yang Maha Esa, tiada sekutu bagi-Nya"),
+            Dhikir("Sapu Jagat", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan waqina 'adhaban-nar", "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat dan peliharalah kami dari siksa neraka"),
+            Dhikir("Dzikir Pagi/Petang", "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatika", "Ya Allah, bantulah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah dengan baik kepada-Mu"),
+            Dhikir("Tasbih", "سُبْحَانَ اللّٰهِ", "Subhanallah", "Maha Suci Allah"),
+            Dhikir("Tahmid", "الْحَمْدُ لِلّٰهِ", "Alhamdulillah", "Segala puji bagi Allah"),
+            Dhikir("Takbir", "اللّٰهُ أَكْبَرُ", "Allahu Akbar", "Allah Maha Besar"),
+            Dhikir("Doa Perlindungan", "بِسْمِ اللّٰهِ الَّذِي لَا يَضURُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", "Bismillahilladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-sami'ul-'alim", "Dengan nama Allah yang bila disebut, segala sesuatu di bumi dan langit tidak akan berbahaya"),
+            Dhikir("Ta'awudz", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "A'udhu bi kalimatillahit-tammati min sharri ma khalaq", "Aku berlindung dengan kalimat Allah yang sempurna dari kejahatan makhluk-Nya"),
+            Dhikir("Dzikir Kebenaran", "لَا إِلٰهَ إِلَّا اللّٰهُ الْمَلِكُ الْحَقُّ الْمُبِينُ", "La ilaha illallahul-Malikul-Haqqul-Mubin", "Tiada Tuhan selain Allah, Tuhan Yang Maha Benar dan Nyata"),
+            Dhikir("Doa Tambah Ilmu", "رَبِّ زِدْنِي عِلْمًا", "Rabbi zidni 'ilma", "Ya Tuhanku, tambahkanlah kepadaku ilmu pengetahuan"),
+            Dhikir("Optimisme", "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "Fa inna ma'al 'usri yusra", "Karena sesungguhnya sesudah kesulitan itu ada kemudahan"),
+            Dhikir("Iman & Tasdiq", "آمَنَّا وَصَدَّقْنَا", "Amanna wa saddaqna", "Kami beriman dan kami membenarkan")
         )
 
         val recyclerView = findViewById<RecyclerView>(R.id.rv_dhikir_list)
         val adapter = DhikirAdapter(dhikirList) { selectedDhikir ->
             val intent = Intent(this, CountActivity::class.java)
             intent.putExtra("dhikir", selectedDhikir)
-            startActivity(intent)
+            countLauncher.launch(intent)
         }
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter
 
-        // Setup Search
         val etSearch = findViewById<EditText>(R.id.et_search)
         etSearch.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -60,7 +70,6 @@ class DhikirActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // Setup Sort
         findViewById<android.view.View>(R.id.btn_sort).setOnClickListener {
             adapter.sortList()
         }

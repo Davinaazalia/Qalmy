@@ -6,13 +6,13 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF">
 
-    <!-- Header -->
+    <!-- Header (Diturunkan ke 60dp) -->
     <ImageView
         android:id="@+id/iv_back"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="60dp"
         android:src="@drawable/ic_back_chevron"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:fontFamily="@font/satoshi_medium"
-        android:text="Dhikirs"
+        android:text="Dhikir"
         android:textColor="#000000"
         android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="@id/iv_back"
@@ -59,7 +59,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@android:color/transparent"
-                android:hint="Search Dhikirs"
+                android:hint="Cari Dhikir"
                 android:paddingHorizontal="24dp"
                 android:textSize="16sp"
                 android:textColorHint="#BDBDBD"

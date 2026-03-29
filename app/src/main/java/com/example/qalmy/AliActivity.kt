@@ -8,9 +8,11 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.card.MaterialCardView
+import kotlinx.coroutines.launch
 
 class AliActivity : AppCompatActivity() {
 
@@ -21,6 +23,9 @@ class AliActivity : AppCompatActivity() {
     
     private val chatMessages = mutableListOf<ChatMessage>()
     private lateinit var adapter: ChatAdapter
+
+    // Mengambil API Key dari BuildConfig (Aman untuk GitHub)
+    private val GROQ_API_KEY = BuildConfig.GROQ_API_KEY
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,19 +43,18 @@ class AliActivity : AppCompatActivity() {
         rvChat.adapter = adapter
 
         // Welcome message
-        addMessage("Halo! Saya Ali, AI asisten Qalmy. Kamu bisa curhat apa saja atau tanya cara pakai aplikasi ini. Ada yang bisa saya bantu?", false)
+        addMessage("Assalamu'alaikum! Saya Ali, AI asisten Qalmy yang ditenagai Groq. Kamu bisa curhat apa saja, tanya tentang ibadah, atau sekadar berbagi cerita. Insya Allah saya akan mendengarkan. Apa yang sedang kamu rasakan hari ini?", false)
 
         btnSend.setOnClickListener {
             val text = etMessage.text.toString().trim()
             if (text.isNotEmpty()) {
                 addMessage(text, true)
                 etMessage.setText("")
-                
-                // Simulate AI Response
-                rvChat.postDelayed({
-                    val response = getAiResponse(text)
-                    addMessage(response, false)
-                }, 1000)
+                if (GROQ_API_KEY.isEmpty() || GROQ_API_KEY == "MASUKKAN_API_KEY_KAMU_DI_SINI") {
+                    addMessage("Maaf, API Key belum dikonfigurasi di local.properties.", false)
+                } else {
+                    getAiResponseFromGroq(text)
+                }
             }
         }
     }
@@ -61,22 +65,36 @@ class AliActivity : AppCompatActivity() {
         rvChat.scrollToPosition(chatMessages.size - 1)
     }
 
-    private fun getAiResponse(input: String): String {
-        val lowInput = input.lowercase()
-        return when {
-            lowInput.contains("cara") || lowInput.contains("pakai") || lowInput.contains("bagaimana") -> 
-                "Untuk menggunakan Qalmy, kamu bisa mulai dengan menambah rutinitas harian seperti Dzikir atau Kebiasaan (Habit) melalui tombol + di halaman utama. Jangan lupa pantau progresmu setiap hari ya!"
-            lowInput.contains("sedih") || lowInput.contains("capek") || lowInput.contains("lelah") ->
-                "Saya mengerti perasaanmu. Ingatlah bahwa Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya. Cobalah beristirahat sejenak dan berdzikir untuk menenangkan hati."
-            lowInput.contains("dzikir") ->
-                "Dzikir adalah cara terbaik untuk mengingat Allah. Di Qalmy, kamu bisa memilih berbagai bacaan dzikir dan menghitungnya langsung di aplikasi."
-            else -> "Terima kasih sudah berbagi. Saya di sini untuk mendengarkan dan membantumu menjadi pribadi yang lebih baik setiap harinya. Ada hal lain yang ingin kamu ceritakan?"
+    private fun getAiResponseFromGroq(input: String) {
+        lifecycleScope.launch {
+            try {
+                val systemPrompt = "Anda adalah Ali, seorang asisten AI yang bijaksana, hangat, dan Islami untuk aplikasi Qalmy. " +
+                        "Tugas Anda adalah mendengarkan curhat pengguna, memberikan nasihat yang menyejukkan berdasarkan nilai-nilai Islam, " +
+                        "mengutip ayat Al-Qur'an atau Hadits yang relevan jika memungkinkan, dan memotivasi pengguna untuk istiqomah dalam beribadah. " +
+                        "Gunakan bahasa Indonesia yang santun namun tetap akrab (seperti kakak atau sahabat)."
+
+                val request = GroqRequest(
+                    messages = listOf(
+                        GroqMessage(role = "system", content = systemPrompt),
+                        GroqMessage(role = "user", content = input)
+                    )
+                )
+
+                val response = RetrofitClient.groqInstance.generateResponse("Bearer $GROQ_API_KEY", request)
+                val aiText = response.choices.firstOrNull()?.message?.content
+                    ?: "Maaf, Ali sedang sedikit bingung. Bisa ulangi lagi?"
+                
+                addMessage(aiText.trim(), false)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                addMessage("Maaf, sepertinya Ali sedang ada kendala koneksi ke Groq. Coba lagi nanti ya.", false)
+            }
         }
     }
 
     data class ChatMessage(val text: String, val isUser: Boolean)
 
-    inner class ChatAdapter(private val messages: List<ChatMessage>) : RecyclerView.Adapter<ChatAdapter.ViewHolder>() {
+    class ChatAdapter(private val messages: List<ChatMessage>) : RecyclerView.Adapter<ChatAdapter.ViewHolder>() {
         
         class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
             val llAiMsg: View = view.findViewById(R.id.ll_ai_msg)
